@@ -7,6 +7,7 @@ import Grid from "@mui/material/Grid";
 import Item from "@mui/material/Grid";
 import TextField from "@mui/material/TextField";
 import { FormControl, MenuItem } from "@mui/material";
+import { AddCircleOutline } from "@mui/icons-material";
 
 const columns = [
   { field: "idProduit", headerName: "ID", width: 80 },
@@ -87,7 +88,7 @@ export default function Produits() {
       <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "20px" }}>
         <Typography variant="h4" fontFamily="verdana" color="success">Produits</Typography>
         <Button variant="contained" color="success" onClick={btnOuvreForm}>
-          {estOuvert ? "Quitter" : "Ajouter produit"}
+          {estOuvert ? "Quitter" : <> <AddCircleOutline sx={{ marginRight: "5px" }} /> Ajouter produit</>}
         </Button>
       </Box>
 
