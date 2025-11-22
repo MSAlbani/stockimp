@@ -7,7 +7,8 @@ import Grid from "@mui/material/Grid";
 import Item from "@mui/material/Grid";
 import TextField from "@mui/material/TextField";
 import { FormControl, MenuItem } from "@mui/material";
-import { AddCircleOutline } from "@mui/icons-material";
+import { AddCircleOutline, AlignVerticalCenter } from "@mui/icons-material";
+import Select from "@mui/material/Select"
 
 const columns = [
   { field: "idProduit", headerName: "ID", width: 80 },
@@ -26,7 +27,7 @@ const columns = [
   {
     field: "stockActuel",
     headerName: "Stock",
-    width: 150,
+    width: 120,
     editable: false,
   },
   {
@@ -34,25 +35,57 @@ const columns = [
     headerName: "Seuil Alerte",
     description: "This column has a value getter and is not sortable.",
     sortable: false,
-    width: 160,
+    width: 120,
   },
   {
     field: "dateAjout",
     headerName: "Date Ajout",
     type: "Date",
-    width: 200,
+    width: 180,
     editable: false,
   },
   {
-    field: "Actions",
+    field: "actions",
     headerName: "Actions",
-    width: 300,
+    width: 250,
+    sortable: false,
+    AlignVerticalCenter,
+    renderCell: (params) => (
+      <Box sx={{ display: "flex", gap: 1 }}>
+        <Button
+          variant="contained"
+          color="primary"
+          size="small"
+        // onClick={() => handleEdit(params.row)}
+        >
+          Modifier
+        </Button>
+
+        <Button
+          variant="contained"
+          color="success"
+          size="small"
+        // onClick={() => handleView(params.row)}
+        >
+          Afficher +
+        </Button>
+      </Box>
+    ),
   }
 ];
 
 export default function Produits() {
   const [lesProduits, setLesProduits] = useState([]);
   const [estOuvert, setEstOuvert] = useState(false);
+  const [dataEnvoie, setDataEnvoie] = useState({
+    nomProduit: '',
+    fournisseur: '',
+    prixVente: '',
+    seuilAlerte: '',
+    categorie: '',
+    forme: '',
+    datePeremption: ''
+  })
 
   useEffect(() => {
     fetchProduit();
@@ -96,7 +129,7 @@ export default function Produits() {
         {
           estOuvert && (
             <Box sx={{ width: "100%" }}>
-              <Typography sx={{ backgroundColor: "#1db954", color: "white", height: "70px", padding: "20px" }} variant="h5" mb={3}>Ajouter un produit</Typography>
+              <Typography sx={{ backgroundColor: "#1db954", color: "white", height: "50px", padding: "20px" }} variant="h5" mb={3}>Ajouter un produit</Typography>
               <FormControl onSubmit={ajouterProduit} id="ajouterProduit">
                 <Grid container spacing={2} columns={12}>
                   <Grid size={6}>
@@ -113,18 +146,21 @@ export default function Produits() {
                   <Grid size={6}>
                     <Item>
                       <label htmlFor="fournisseur">Fournisseur</label>
-                      <TextField
-                        select
+                      <Select
                         name="fournisseur"
                         id="fournisseur"
+                        value={dataEnvoie.fournisseur}
+                        onChange={e => setDataEnvoie({ ...dataEnvoie, fournisseur: e.target.value })}
+                        displayEmpty
                         fullWidth
                         required
                       >
                         {/* <InputLabel id="fournisseur">Fournisseur</InputLabel> */}
-                        <MenuItem value={1}>Fournisseur 1</MenuItem>
-                        <MenuItem value={2}>Fournisseur 2</MenuItem>
-                        <MenuItem value={3}>Fournisseur 3</MenuItem>
-                      </TextField>
+                        <MenuItem value="" disabled><em>Fournisseur</em></MenuItem>
+                        <MenuItem value="1">Fournisseur 1</MenuItem>
+                        <MenuItem value="2">Fournisseur 2</MenuItem>
+                        <MenuItem value="3">Fournisseur 3</MenuItem>
+                      </Select>
                     </Item>
                   </Grid>
                   <Grid size={4}>

@@ -10,15 +10,19 @@ import Login from "./pages/Login";
 import Produit from "./pages/Produit";
 import Utilisateur from "./pages/Utilisateur";
 import Box from "@mui/material/Box";
-import { useState } from "react";
 
 function Content() {
-  const [open, setOpen] = useState(false);
   const location = useLocation();
   return (
     <Box sx={{ display: "flex", mt: 6 }}>
       {location.pathname !== "/" && <Header />}
-      <Box component="main" sx={{ flexGrow: 1, p: 3 }}>
+      <Box
+        component="main"
+        sx={{
+          p: 3,
+          width: location.pathname === "/" ? "100%" : "calc(100% - 300px)",
+        }}
+      >
         <Routes>
           <Route path="/" element={<Login />} />
           <Route path="/Produit" element={<Produit />} />

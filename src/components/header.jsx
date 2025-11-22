@@ -1,159 +1,148 @@
 import * as React from "react";
-import { styled, useTheme } from "@mui/material/styles";
 import Box from "@mui/material/Box";
-import MuiDrawer from "@mui/material/Drawer";
-import MuiAppBar from "@mui/material/AppBar";
-import Toolbar from "@mui/material/Toolbar";
-import List from "@mui/material/List";
-import CssBaseline from "@mui/material/CssBaseline";
+import Drawer from "@mui/material/Drawer";
 import Typography from "@mui/material/Typography";
-import Divider from "@mui/material/Divider";
-import IconButton from "@mui/material/IconButton";
-import MenuIcon from "@mui/icons-material/Menu";
-import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
 import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
-import InboxIcon from "@mui/icons-material/MoveToInbox";
-import MailIcon from "@mui/icons-material/Mail";
-import { useNavigate } from "react-router-dom";
+import IconButton from "@mui/material/IconButton";
+import Toolbar from "@mui/material/Toolbar";
+import AppBar from "@mui/material/AppBar";
+
+import Dashboard from "@mui/icons-material/Dashboard";
+import InventoryIcon from "@mui/icons-material/Inventory";
+import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
+import CategoryIcon from "@mui/icons-material/Category";
+import AccountBoxIcon from "@mui/icons-material/AccountBox";
+import { Link, NavLink } from "react-router-dom";
+
+import {
+  Menu,
+  ChevronLeft,
+  Inbox,
+  Mail,
+} from "@mui/icons-material";
 
 const drawerWidth = 240;
 
-const openedMixin = (theme) => ({
-  width: drawerWidth,
-  transition: theme.transitions.create("width", {
-    easing: theme.transitions.easing.sharp,
-    duration: theme.transitions.duration.enteringScreen,
-  }),
-  overflowX: "hidden",
-});
-
-const closedMixin = (theme) => ({
-  transition: theme.transitions.create("width", {
-    easing: theme.transitions.easing.sharp,
-    duration: theme.transitions.duration.leavingScreen,
-  }),
-  overflowX: "hidden",
-  width: `calc(${theme.spacing(7)} + 1px)`,
-  [theme.breakpoints.up("sm")]: {
-    width: `calc(${theme.spacing(8)} + 1px)`,
-  },
-});
-
-const DrawerHeader = styled("div")(({ theme }) => ({
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "flex-end",
-  padding: theme.spacing(0, 1),
-  // necessary for content to be below app bar
-  ...theme.mixins.toolbar,
-}));
-
-const AppBar = styled(MuiAppBar, {
-  shouldForwardProp: (prop) => prop !== "open",
-})(({ theme }) => ({
-  zIndex: theme.zIndex.drawer + 1,
-  transition: theme.transitions.create(["width", "margin"], {
-    easing: theme.transitions.easing.sharp,
-    duration: theme.transitions.duration.leavingScreen,
-  }),
-  variants: [
-    {
-      props: ({ open }) => open,
-      style: {
-        marginLeft: drawerWidth,
-        width: `calc(100% - ${drawerWidth}px)`,
-        transition: theme.transitions.create(["width", "margin"], {
-          easing: theme.transitions.easing.sharp,
-          duration: theme.transitions.duration.enteringScreen,
-        }),
-      },
-    },
-  ],
-}));
-
-const Drawer = styled(MuiDrawer, {
-  shouldForwardProp: (prop) => prop !== "open",
-})(({ theme }) => ({
-  width: drawerWidth,
-  flexShrink: 0,
-  whiteSpace: "nowrap",
-  boxSizing: "border-box",
-  variants: [
-    {
-      props: ({ open }) => open,
-      style: {
-        ...openedMixin(theme),
-        "& .MuiDrawer-paper": openedMixin(theme),
-      },
-    },
-    {
-      props: ({ open }) => !open,
-      style: {
-        ...closedMixin(theme),
-        "& .MuiDrawer-paper": closedMixin(theme),
-      },
-    },
-  ],
-}));
-
 export default function Header() {
-  const theme = useTheme();
-  const [open, setOpen] = React.useState(false);
+  const lesLiens = [
+    { titre: "Dashboard", path: "/Accueil", icone: <Dashboard /> },
+    { titre: "Produit", path: "/Produit", icone: <InventoryIcon /> },
+    { titre: "Vente", path: "/Vente", icone: <AddShoppingCartIcon /> },
+    { titre: "Fournisseur", path: "/Fournisseur", icone: <Mail /> },
+    { titre: "Approvisionnement", path: "/Approvisionnement", icone: <Inbox /> },
+    { titre: "Catégorie", path: "/Categorie", icone: <CategoryIcon /> },
+    { titre: "Utilisateur", path: "/Utilisateur", icone: <AccountBoxIcon /> },
+  ];
 
-  const naviguer = useNavigate()
-
-  const handleDrawerOpen = () => {
-    setOpen(true);
-  };
-
-  const handleDrawerClose = () => {
-    setOpen(false);
-  };
+  const [open, setOpen] = React.useState(true);
 
   return (
     <Box sx={{ display: "flex" }}>
-      <CssBaseline />
-      <AppBar position="fixed" open={open}>
+      {/* -------- APPBAR -------- */}
+      <AppBar
+        position="fixed"
+        sx={{ zIndex: (theme) => theme.zIndex.drawer + 1 }}
+      >
         <Toolbar>
+          {/* Bouton pour ouvrir le menu */}
           <IconButton
             color="inherit"
-            aria-label="open drawer"
-            onClick={handleDrawerOpen}
-            edge="start"
-            sx={[
-              {
-                marginRight: 5,
-              },
-              open && { display: "none" },
-            ]}
+            onClick={() => setOpen(true)}
+            sx={{ mr: 2 }}
           >
-            <MenuIcon />
+            <Menu />
           </IconButton>
-          <Typography variant="h6" noWrap component="div">
-            Gestion de stock
+
+          <Typography variant="h6" noWrap>
+            Gestion de Stock
           </Typography>
         </Toolbar>
       </AppBar>
-      <Drawer variant="permanent" open={open}>
-        <DrawerHeader>
-          <IconButton onClick={handleDrawerClose}>
-            {theme.direction === "rtl" ? (
-              <ChevronRightIcon />
-            ) : (
-              <ChevronLeftIcon />
-            )}
+
+      {/* -------- SIDEBAR / DRAWER -------- */}
+      <Drawer
+        variant="persistent"
+        anchor="left"
+        open={open}
+        sx={{
+          width: drawerWidth,
+          flexShrink: 0,
+          "& .MuiDrawer-paper": {
+            width: drawerWidth,
+            boxSizing: "border-box",
+          },
+        }}
+      >
+        <Toolbar>
+          {/* Bouton pour fermer */}
+          <IconButton onClick={() => setOpen(false)}>
+            <ChevronLeft />
           </IconButton>
-        </DrawerHeader>
-        <Divider />
+        </Toolbar>
 
-        <Box>
-
-        </Box>
+        <List>
+          {lesLiens.map((lien, key) => (
+            <Link
+              key={key}
+              to={lien.path}
+              style={{ textDecoration: "none", color: "inherit" }}
+            >
+              <ListItem disablePadding>
+                <ListItemButton>
+                  <ListItemIcon>{lien.icone}</ListItemIcon>
+                  <ListItemText primary={lien.titre} />
+                </ListItemButton>
+              </ListItem>
+            </Link>
+          ))}
+        </List>
       </Drawer>
     </Box>
   );
 }
+
+
+// import Box from "@mui/material/Box"
+// import Typography from "@mui/material/Typography"
+// import { useState } from "react"
+// import { Link } from "react-router-dom"
+
+// export default function Header() {
+
+//   const [miniBar, setMiniBar] = useState(false)
+
+//   const ouvrirSideBar = () => {
+//     setMiniBar(false)
+//   }
+//   const fermerSideBar = () => {
+//     setMiniBar(true)
+//   }
+
+//   return (
+//     <>
+//       <Box sx={{ height: "100vh" }}>
+//         <Box sx={{ position: "fixed", backgroundColor: "blue", width: "100" }}>
+
+//         </Box>
+//         <Box>
+//           <nav style={{ display: "flex", flexWrap: "wrap", flexDirection: "column" }}>
+//             <Link>Dashboard</Link>
+//             <Link>Produit</Link>
+//             <Link>Vente</Link>
+//             <Link>Fournisseur</Link>
+//             <Link>Approvisionnement</Link>
+//             <Link>Categorie</Link>
+//             <Link>Utilisateur</Link>
+//           </nav>
+//         </Box>
+//         <Box>
+
+//         </Box>
+//       </Box>
+//     </>
+//   )
+// }

@@ -23,7 +23,7 @@ export default function Login() {
   };
 
   return (
-    <Container component="main" maxWidth="sm">
+    <Container maxWidth="sm">
       <Box
         sx={{
           boxShadow: 3,
