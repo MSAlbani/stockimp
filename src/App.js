@@ -10,12 +10,21 @@ import Login from "./pages/Login";
 import Produit from "./pages/Produit";
 import Utilisateur from "./pages/Utilisateur";
 import Box from "@mui/material/Box";
+import Vente from "./pages/Vente";
+import Categorie from "./pages/Categorie";
+import Fournisseur from "./pages/Fournisseur";
+import NotFound from "./pages/NotFound";
+import RouteProteger from "./components/routeProteger";
 
 function Content() {
   const location = useLocation();
   return (
     <Box sx={{ display: "flex", mt: 6 }}>
-      {location.pathname !== "/" && <Header />}
+      {location.pathname !== "/" && (
+        <RouteProteger>
+          <Header />
+        </RouteProteger>
+      )}
       <Box
         component="main"
         sx={{
@@ -25,8 +34,47 @@ function Content() {
       >
         <Routes>
           <Route path="/" element={<Login />} />
-          <Route path="/Produit" element={<Produit />} />
-          <Route path="/Utilisateur" element={<Utilisateur />} />
+          <Route
+            path="/produit"
+            element={
+              <RouteProteger>
+                <Produit />
+              </RouteProteger>
+            }
+          />
+          <Route
+            path="/utilisateur"
+            element={
+              <RouteProteger>
+                <Utilisateur />
+              </RouteProteger>
+            }
+          />
+          <Route
+            path="/vente"
+            element={
+              <RouteProteger>
+                <Vente />
+              </RouteProteger>
+            }
+          />
+          <Route
+            path="/categorie"
+            element={
+              <RouteProteger>
+                <Categorie />
+              </RouteProteger>
+            }
+          />
+          <Route
+            path="/fournisseur"
+            element={
+              <RouteProteger>
+                <Fournisseur />
+              </RouteProteger>
+            }
+          />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Box>
     </Box>

@@ -8,18 +8,31 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Container from "@mui/material/Container";
 
+
 export default function Login() {
+
+  // const [loginData, setLoginData] = useState({ login: "", password: "" })
   const handleSubmit = (event) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    // console.log({
-    //   email: data.get("login"),
-    //   password: data.get("password"),
-    // });
-    console.log(data);
+    // Je definis le tableau qui contiendra les infos de connexion
+    const loginData = { user: data.get("login"), password: data.get("password") }
 
-
-
+    fetch("http://localhost/stockimp/src/backend/routes/api.php?route=login&action=seConnecter", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      // credentials: "",
+      body: JSON.stringify(loginData)
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        localStorage.setItem('userName', data.nomPrenom)
+        localStorage.setItem('role', data.roleUtilisateur)
+        localStorage.setItem('token', data.jwt)
+        localStorage.setItem('message', data.message)
+        alert(data.message)
+        console.log(data)
+      })
   };
 
   return (

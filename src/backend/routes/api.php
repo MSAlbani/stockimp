@@ -26,6 +26,6 @@ if ($methode === 'GET' && isset($_GET['route'])) {
 if ($methode === 'POST') {
     if ($_GET['route'] === 'login') {
         $login = new Login();
-        $login->ajouterUtilisateur();
+        $login->utilisateur();
     }
 };

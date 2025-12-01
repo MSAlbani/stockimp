@@ -10,13 +10,14 @@ import ListItemText from "@mui/material/ListItemText";
 import IconButton from "@mui/material/IconButton";
 import Toolbar from "@mui/material/Toolbar";
 import AppBar from "@mui/material/AppBar";
-
 import Dashboard from "@mui/icons-material/Dashboard";
 import InventoryIcon from "@mui/icons-material/Inventory";
 import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
 import CategoryIcon from "@mui/icons-material/Category";
 import AccountBoxIcon from "@mui/icons-material/AccountBox";
-import { Link, NavLink } from "react-router-dom";
+import Button from "@mui/material/Button";
+import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 import {
   Menu,
@@ -39,6 +40,14 @@ export default function Header() {
   ];
 
   const [open, setOpen] = React.useState(true);
+  const naviguer = useNavigate()
+  const nomPrenom = localStorage.getItem('userName')
+  console.log(nomPrenom)
+
+  const seDeconnecter = () => {
+    localStorage.clear()
+    naviguer('/')
+  }
 
   return (
     <Box sx={{ display: "flex" }}>
@@ -47,7 +56,7 @@ export default function Header() {
         position="fixed"
         sx={{ zIndex: (theme) => theme.zIndex.drawer + 1 }}
       >
-        <Toolbar>
+        <Toolbar sx={{ width: '100%', display: 'flex', flexDirection: 'row', flexWrap: 'nowrap' }}>
           {/* Bouton pour ouvrir le menu */}
           <IconButton
             color="inherit"
@@ -60,6 +69,7 @@ export default function Header() {
           <Typography variant="h6" noWrap>
             Gestion de Stock
           </Typography>
+
         </Toolbar>
       </AppBar>
 
@@ -100,6 +110,11 @@ export default function Header() {
             </Link>
           ))}
         </List>
+        <Box sx={{ height: '100%', display: 'flex', flexWrap: 'wrap', alignContent: 'end' }}>
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', alignContent: 'end', width: '100%' }}>
+            <Button variant="contained" color="primary" onClick={seDeconnecter} sx={{ margin: 'auto' }}>Déconnexion</Button>
+          </Box>
+        </Box>
       </Drawer>
     </Box>
   );
