@@ -2,7 +2,7 @@ import { Box, Typography, FormControl, MenuItem, TextField, Select } from "@mui/
 import { useState } from "react";
 import Grid from "@mui/material/Grid";
 import Item from "@mui/material/Grid";
-import Button from "@mui/material/Button";
+// import Button from "@mui/material/Button";
 
 
 export default function Utilisateur() {
@@ -43,7 +43,7 @@ export default function Utilisateur() {
     return (
         <>
             <Box>
-                <Typography sx={{ color: "#1db954" }} variant="h4">Utilisateur</Typography>
+                <Typography color="success" variant="h4">Utilisateur</Typography>
             </Box>
             {estOuvert && (
                 <Box sx={{ width: "100%" }}>

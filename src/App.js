@@ -14,6 +14,7 @@ import Vente from "./pages/Vente";
 import Categorie from "./pages/Categorie";
 import Fournisseur from "./pages/Fournisseur";
 import NotFound from "./pages/NotFound";
+import Approvisionnement from "./pages/Approvisionnement";
 import RouteProteger from "./components/routeProteger";
 
 function Content() {
@@ -71,6 +72,14 @@ function Content() {
             element={
               <RouteProteger>
                 <Fournisseur />
+              </RouteProteger>
+            }
+          />
+          <Route
+            path="/approvisionnement"
+            element={
+              <RouteProteger>
+                <Approvisionnement />
               </RouteProteger>
             }
           />
